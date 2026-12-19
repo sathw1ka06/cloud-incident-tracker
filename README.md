@@ -60,6 +60,10 @@ PORT=3000 npm start
 ```
 
 The backend serves the compiled Vite output and the API from the same port.
+## Screenshots
+<img width="957" height="532" alt="Screenshot 2026-12-19 164249" src="https://github.com/user-attachments/assets/4ae8dd9f-ad09-40f0-aae7-9958f39efdd6" />
+<img width="922" height="511" alt="Screenshot 2026-12-19 164425" src="https://github.com/user-attachments/assets/4b0bde59-3777-4cec-a45e-1e8f3f19579e" />
+<img width="428" height="407" alt="Screenshot 2026-12-19 164411" src="https://github.com/user-attachments/assets/258d83be-2e27-4d70-84ef-1198feb6285a" />
 
 ## API
 
