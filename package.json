@@ -1,0 +1,16 @@
+{
+  "name": "cloud-incident-task-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cloud Incident & Task Tracker full-stack application",
+  "workspaces": ["backend", "frontend"],
+  "scripts": {
+    "dev": "concurrently --kill-others-on-fail \"PORT=5000 npm run dev --workspace backend\" \"npm run dev --workspace frontend\"",
+    "build": "npm run build --workspace frontend",
+    "start": "node backend/src/index.js",
+    "test": "npm run test --workspace backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
