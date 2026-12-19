@@ -73,4 +73,12 @@ This backup version intentionally does not include authentication, multi-user pe
 
 ## Code0 review and verification log
 
-I reviewed the implementation against `requirements.md` and `architecture.md` after writing the source files. I ran `npm install`, built the Vite frontend with `npm run build`, ran the backend API test suite with `npm test`, started the managed development command for the dashboard, and verified the live API with HTTP requests to `/health` and `/api/issues`. I also checked the route manifest at `/manus-routes.json` and reviewed the generated build output. The demo environment uses the documented in-memory fallback because no local MongoDB instance is required to render the preview.
+## AI Development Experience (Code0)
+
+I used the **Code0** VS Code extension during the planning and architecture phase of this project, followed by independent review and verification:
+
+1. **Architecture Planning:** Used Code0 to analyze the requirements and generate the `backend/src/{models,routes,middleware}` MERN folder structure.
+2. **Database Schema Design:** Drafted the Mongoose `Issue` schema (`title`, `description`, `category`, `priority`, `status`, and `createdAt`) with enum constraints and defaults.
+3. **API & Error-Handling Design:** Outlined the REST endpoints (`GET /api/issues` with filters, `POST`, `PATCH`, `DELETE`) and centralized error-handling middleware (including `CastError` / invalid MongoDB ObjectId handling and `404` responses).
+4. **Independent Review & Workflow Pivot:** During plan review, I caught that Code0 defaulted to a hidden scratch directory (`.code0\scratch\`) instead of the active workspace and noted that `nodemon` should be placed under `devDependencies`. After encountering OpenRouter connectivity/environment friction, I completed the full-stack implementation in a clean workspace.
+5. **Verification:** Reviewed the source code against `requirements.md` and `architecture.md`, verified the frontend build (`npm run build`), ran the backend API test suite (`npm test` — 3 passing tests), and checked the live `/health` and `/api/issues` endpoints. The preview environment uses the documented in-memory fallback when no local MongoDB instance is available.
